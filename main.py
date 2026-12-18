@@ -12,6 +12,7 @@ from pathlib import Path
 FRIDGE_LINE = "I opened the fridge at midnight and the light came on flat and patient, like a manager, and said: this meeting could have been an email."
 CHAR_LIMITS = (1, 280)
 OUTPUT_FILENAME = "entry.txt"
+EXPECTED_SHA256 = "3d97caba826a165505c034deeaa9fec2dd54c183c645beb865b79086de3ae464"
 
 
 def build_entry(text: str | None = None) -> str:
@@ -83,6 +84,11 @@ def main() -> None:
             f"wrote {output_path}: {chars} chars, {byte_count} bytes, "
             f"sha256 {digest}"
         )
+        if digest != EXPECTED_SHA256:
+            raise SystemExit(
+                f"SHA-256 mismatch: expected {EXPECTED_SHA256}, got {digest}."
+            )
+        print("sha256 matches expected")
 
 
 if __name__ == "__main__":
